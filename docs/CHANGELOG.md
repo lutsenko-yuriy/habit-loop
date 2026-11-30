@@ -4,7 +4,7 @@ A record of all versioned releases. For planned work and known issues, see @docs
 
 ---
 
-## [0.62.2] — 2026-12-01
+## [0.62.2] — 2026-12-01 (PR #513 merged)
 
 ### Fixed
 
