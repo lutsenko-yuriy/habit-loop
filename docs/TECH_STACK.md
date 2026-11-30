@@ -12,7 +12,7 @@
 
 ## Frameworks and libraries
 
-- [Flutter](https://flutter.dev) stable channel (unpinned in CI) — UI framework
+- [Flutter](https://flutter.dev) stable channel (CI pinned to 3.44.0 — see HAB-506) — UI framework
 - [Riverpod](https://riverpod.dev) — state management and DI
 - [sqflite](https://pub.dev/packages/sqflite) — local storage
 - [Firebase](https://firebase.google.com) — Analytics, Crashlytics, Remote Config, Auth, Firestore, App Distribution
