@@ -51,6 +51,7 @@ Widget _buildApp(
   VoidCallback? onOpenPreviousPact,
   VoidCallback? onOpenNextPact,
   VoidCallback? onAdjustAndStartAgain,
+  VoidCallback? onEditPact,
 }) {
   return MaterialApp(
     theme: brightness == Brightness.dark ? HabitLoopTheme.darkMaterialTheme : HabitLoopTheme.materialTheme,
@@ -74,6 +75,7 @@ Widget _buildApp(
       onOpenPreviousPact: onOpenPreviousPact,
       onOpenNextPact: onOpenNextPact,
       onAdjustAndStartAgain: onAdjustAndStartAgain,
+      onEditPact: onEditPact,
     ),
   );
 }
@@ -582,5 +584,28 @@ void main() {
         handle.dispose();
       });
     }
+  });
+
+  group('PactDetailPageIos – edit button accessibility (HAB-508)', () {
+    testWidgets('edit button has a semantics label and meets labeled tap target guideline', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_buildApp(_loadedState(_pact), onEditPact: () {}));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Edit pact')),
+        matchesSemantics(label: 'Edit pact', isButton: true, hasTapAction: true),
+      );
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+
+    testWidgets('edit button still fires onEditPact via its key', (tester) async {
+      var edited = false;
+      await tester.pumpWidget(_buildApp(_loadedState(_pact), onEditPact: () => edited = true));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('pact-detail-edit-button')));
+      expect(edited, isTrue);
+    });
   });
 }
