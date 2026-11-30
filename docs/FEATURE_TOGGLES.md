@@ -10,9 +10,9 @@ Boolean Firebase Remote Config flags that enable/disable features without a rele
 |---|---|---|---|
 | `language_selection_enabled` | `true` | Language-picker button hidden from dashboard and onboarding carousel; locale preference unchanged, replays on re-enable | 2027-01-16 |
 | `network_sync_enabled` | `true` | All `FirestoreSyncService` methods no-op; sync status button and Sign in with Google hidden; local writes persisted as dirty and uploaded on re-enable | 2027-01-16 |
-| `pact_timeline_enabled` | `true` | "View timeline" button hidden from pact detail screens; timeline route unreachable; no data is cleared | 2026-11-16 |
-| `showup_redemption_enabled` | `true` | Redemption button hidden on showup detail screen; auto-failed tail-zone showups cannot be redeemed; `redeemable` flag on showup records is unaffected | 2026-11-16 |
-| `about_screen_enabled` | `true` | About icon button hidden from the dashboard nav bar; the About screen is unreachable | 2026-11-16 |
+| `pact_timeline_enabled` | `true` | "View timeline" button hidden from pact detail screens; timeline route unreachable; no data is cleared | 2027-01-16 |
+| `showup_redemption_enabled` | `true` | Redemption button hidden on showup detail screen; auto-failed tail-zone showups cannot be redeemed; `redeemable` flag on showup records is unaffected | 2027-01-16 |
+| `about_screen_enabled` | `true` | About icon button hidden from the dashboard nav bar; the About screen is unreachable | 2027-01-16 |
 | `pact_breaks_enabled` | `true` | New-break creation hidden: "Take a break" entry points (pact detail + tail-zone showup) and the pact list's "Break" filter chip. Does **not** retroactively hide a break already created while the flag was on — its "In a break" banner/"Resume pact" action, on-break display treatment, and reminder suppression stay derived from stored break data regardless of the flag, so existing breaks keep behaving normally until resumed | 2026-11-27 |
 | `pact_chaining_enabled` | `true` | "Previous Pact"/"Next Pact" links hidden from the pact detail screen and "Adjust and start again" hidden from finished pacts. Does not affect any `predecessorPactId` link already persisted — only its UI surface is gated | 2026-12-15 |
 | `break_welcome_back_notification_enabled` | `true` | The first showup after a fixed-end break always gets normal reminder text — the "welcome back" copy substitution is skipped entirely. Does not affect anything else about break behaviour | 2027-02-15 |
