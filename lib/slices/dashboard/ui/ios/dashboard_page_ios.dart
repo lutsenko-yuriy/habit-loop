@@ -138,7 +138,7 @@ class DashboardPageIos extends ConsumerWidget {
                       hasPacts: hasPacts,
                       statusColors: ShowupStatusColors.cupertino(context),
                       separator: Container(height: 0.5, color: CupertinoColors.separator),
-                      noPactsTextColor: CupertinoColors.systemGrey.resolveFrom(context),
+                      noPactsTextColor: Theme.of(context).colorScheme.onSurfaceVariant,
                       onCreatePact: onCreatePact,
                       onDaySelected: onDaySelected,
                       onShowupTapped: onShowupTapped,

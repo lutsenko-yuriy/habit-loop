@@ -129,5 +129,34 @@ void main() {
         handle.dispose();
       });
     }
+
+    // Light only: dark-mode brand teal button text is a pre-existing theme limitation (see above).
+    for (final brightness in [Brightness.light]) {
+      testWidgets('empty state: label meets AA contrast in ${brightness.name} mode', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(_app(const PactChecklistSectionState(isLoaded: true), _Taps(), brightness: brightness));
+        await tester.pumpAndSettle();
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        handle.dispose();
+      });
+    }
+
+    for (final linked in [true, false]) {
+      testWidgets('buttons meet the iOS tap-target guideline (${linked ? 'linked' : 'empty'})', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(_app(PactChecklistSectionState(isLoaded: true, link: linked ? _link : null), _Taps()));
+        await tester.pumpAndSettle();
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        handle.dispose();
+      });
+    }
+
+    testWidgets('linked row does not overflow on a narrow viewport', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pump(tester, PactChecklistSectionState(isLoaded: true, link: _link), _Taps());
+      expect(tester.takeException(), isNull);
+    });
   });
 }

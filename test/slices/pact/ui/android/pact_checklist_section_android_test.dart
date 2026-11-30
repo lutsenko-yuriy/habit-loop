@@ -125,5 +125,23 @@ void main() {
         handle.dispose();
       });
     }
+
+    for (final linked in [true, false]) {
+      testWidgets('buttons meet the Android tap-target guideline (${linked ? 'linked' : 'empty'})', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(_app(PactChecklistSectionState(isLoaded: true, link: linked ? _link : null), _Taps()));
+        await tester.pumpAndSettle();
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        handle.dispose();
+      });
+    }
+
+    testWidgets('linked row does not overflow on a narrow viewport', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pump(tester, PactChecklistSectionState(isLoaded: true, link: _link), _Taps());
+      expect(tester.takeException(), isNull);
+    });
   });
 }
