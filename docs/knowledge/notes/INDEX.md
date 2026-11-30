@@ -11,7 +11,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - **multi-wu-scope** (15)
 - **planning-gaps** (15)
 - **research-methodology** (15)
-- **ci-flakiness** (13)
+- **ci-flakiness** (14)
 - **code-style** (9)
 - **knowledge-base-process** (9)
 - **changelog-versioning** (8)
@@ -67,6 +67,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [HAB-232: Personalize notifications and greetings with the user's first name](HAB-232.md)
 - [HAB-258: Flaky pact-note/timeline write-through scenarios in scenarios.yml](HAB-258.md)
 - [HAB-269: Mark a showup done via Siri voice command](HAB-269.md)
+- [HAB-506: CI: pin Flutter to 3.44.0 — unpinned stable breaks flutter analyze](HAB-506.md)
 
 ### code-style
 - [HAB-139: Redeem tail-zone failed showups by adding a note](HAB-139.md)
