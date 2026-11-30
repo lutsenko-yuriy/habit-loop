@@ -150,5 +150,13 @@ void main() {
         handle.dispose();
       });
     }
+
+    testWidgets('linked row does not overflow on a narrow viewport', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pump(tester, PactChecklistSectionState(isLoaded: true, link: _link), _Taps());
+      expect(tester.takeException(), isNull);
+    });
   });
 }
