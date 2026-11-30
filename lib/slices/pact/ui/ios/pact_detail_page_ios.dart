@@ -126,11 +126,18 @@ class PactDetailPageIos extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.surface,
         middle: Text(l10n.pactDetailTitle),
         trailing: isActive && onEditPact != null
-            ? CupertinoButton(
-                key: const Key('pact-detail-edit-button'),
-                padding: EdgeInsets.zero,
-                onPressed: onEditPact,
-                child: const Icon(CupertinoIcons.pencil),
+            ? Semantics(
+                label: l10n.pactDetailEditTooltip,
+                button: true,
+                onTap: onEditPact,
+                child: ExcludeSemantics(
+                  child: CupertinoButton(
+                    key: const Key('pact-detail-edit-button'),
+                    padding: EdgeInsets.zero,
+                    onPressed: onEditPact,
+                    child: const Icon(CupertinoIcons.pencil),
+                  ),
+                ),
               )
             : null,
       ),

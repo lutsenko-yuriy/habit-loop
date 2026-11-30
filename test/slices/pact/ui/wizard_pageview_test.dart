@@ -468,4 +468,35 @@ void main() {
       handle.dispose();
     });
   });
+
+  group('Wizard iOS close buttons accessibility (HAB-508)', () {
+    testWidgets('iOS creation close button has a semantics label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_iOSPage(_state));
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Close')),
+        matchesSemantics(label: 'Close', isButton: true, hasTapAction: true),
+      );
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+
+    testWidgets('iOS edit close button has a semantics label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_iOSEditPage(_completeSummaryState()));
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Close')),
+        matchesSemantics(label: 'Close', isButton: true, hasTapAction: true),
+      );
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+
+    testWidgets('iOS close button still fires onClose via its key', (tester) async {
+      var closed = false;
+      await tester.pumpWidget(_iOSPage(_state, onClose: () => closed = true));
+      await tester.tap(find.byKey(const Key('pact-creation-close-button')));
+      expect(closed, isTrue);
+    });
+  });
 }

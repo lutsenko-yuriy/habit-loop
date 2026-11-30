@@ -155,6 +155,21 @@ class ScheduleDetailsIosState extends State<ScheduleDetailsIos> with ScheduleDet
     );
   }
 
+  Widget _removeEntryButton({required EdgeInsetsGeometry padding, required VoidCallback onPressed}) {
+    return Semantics(
+      label: widget.l10n.scheduleRemoveEntryTooltip,
+      button: true,
+      onTap: onPressed,
+      child: ExcludeSemantics(
+        child: CupertinoButton(
+          padding: padding,
+          onPressed: onPressed,
+          child: const Icon(CupertinoIcons.minus_circle, color: HabitLoopColors.danger, size: 22),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => buildScheduleDetails(context);
 
@@ -215,9 +230,8 @@ class ScheduleDetailsIosState extends State<ScheduleDetailsIos> with ScheduleDet
                   }),
                 ),
                 if (weekdayEntries.length > 1)
-                  CupertinoButton(
+                  _removeEntryButton(
                     padding: const EdgeInsets.only(left: AppSpacing.s4),
-                    child: const Icon(CupertinoIcons.minus_circle, color: HabitLoopColors.danger, size: 22),
                     onPressed: () {
                       setState(() => weekdayEntries.removeAt(index));
                       widget.onScheduleChanged(WeekdaySchedule(entries: List.of(weekdayEntries)));
@@ -311,9 +325,8 @@ class ScheduleDetailsIosState extends State<ScheduleDetailsIos> with ScheduleDet
                 ),
                 const Spacer(),
                 if (monthlyWeekdayEntries.length > 1)
-                  CupertinoButton(
+                  _removeEntryButton(
                     padding: EdgeInsets.zero,
-                    child: const Icon(CupertinoIcons.minus_circle, color: HabitLoopColors.danger, size: 22),
                     onPressed: () {
                       setState(() => monthlyWeekdayEntries.removeAt(index));
                       widget.onScheduleChanged(MonthlyByWeekdaySchedule(entries: List.of(monthlyWeekdayEntries)));
@@ -379,9 +392,8 @@ class ScheduleDetailsIosState extends State<ScheduleDetailsIos> with ScheduleDet
                   }),
                 ),
                 if (monthlyDateEntries.length > 1)
-                  CupertinoButton(
+                  _removeEntryButton(
                     padding: EdgeInsets.zero,
-                    child: const Icon(CupertinoIcons.minus_circle, color: HabitLoopColors.danger, size: 22),
                     onPressed: () {
                       setState(() => monthlyDateEntries.removeAt(index));
                       widget.onScheduleChanged(MonthlyByDateSchedule(entries: List.of(monthlyDateEntries)));

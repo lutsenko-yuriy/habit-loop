@@ -52,11 +52,18 @@ class PactEditPageIos extends StatelessWidget {
       backgroundColor: Theme.of(context).colorScheme.surface,
       navigationBar: CupertinoNavigationBar(
         backgroundColor: Theme.of(context).colorScheme.surface,
-        leading: CupertinoButton(
-          key: const Key('pact-edit-close-button'),
-          padding: EdgeInsets.zero,
-          onPressed: onClose,
-          child: const Icon(CupertinoIcons.xmark),
+        leading: Semantics(
+          label: l10n.closeTooltip,
+          button: true,
+          onTap: onClose,
+          child: ExcludeSemantics(
+            child: CupertinoButton(
+              key: const Key('pact-edit-close-button'),
+              padding: EdgeInsets.zero,
+              onPressed: onClose,
+              child: const Icon(CupertinoIcons.xmark),
+            ),
+          ),
         ),
         middle: Text(
           habitName.isNotEmpty ? habitName : (isSummary ? l10n.wizardSummaryTitle : l10n.pactEditTitle),
