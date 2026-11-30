@@ -289,3 +289,4 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [HAB-214: Debug seed data: choose pact count (1-10) before regenerating](HAB-214.md)
 - [HAB-252: release_notes.py's HAB-XX/PR#/WU stripping is dead code — [user] bullets ship un-cleaned](HAB-252.md)
 - [HAB-508: Accessibility gaps outside HAB-187 scope](HAB-508.md)
+- [HAB-512: Pact status badge wraps a single letter onto a second line](HAB-512.md)

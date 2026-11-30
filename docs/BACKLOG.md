@@ -16,6 +16,7 @@ This file is generated from GitHub Issues — do not edit by hand. Source of tru
 ## In QA
 
 - **HAB-508**: Accessibility gaps outside HAB-187 scope: unlabeled icon buttons, 36pt tap targets, low-contrast iOS 'no pacts' text (PR #511)
+- **HAB-512**: Pact status badge wraps a single letter onto a second line ("Complete/d") (PR #513)
 
 ## Unscheduled
 
