@@ -4,6 +4,13 @@ A record of all versioned releases. For planned work and known issues, see @docs
 
 ---
 
+## [0.62.2] — 2026-12-01
+
+### Fixed
+
+- [user] The pact status label (for example "Completed") no longer breaks onto a second line.
+- [app] HAB-512: `StatusBadge` measures the widest label with the text scaler and treats the pinned width as a minimum, so it grows instead of wrapping.
+
 ## [0.62.1] — 2026-12-01 (PR #511 merged)
 
 ### Changed

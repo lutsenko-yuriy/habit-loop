@@ -26,6 +26,7 @@ class StatusBadge extends StatelessWidget {
         text: TextSpan(text: text, style: textStyle),
         textDirection: Directionality.of(context),
         maxLines: 1,
+        textScaler: MediaQuery.textScalerOf(context),
       )..layout();
       if (painter.width > widest) widest = painter.width;
     }
@@ -35,7 +36,9 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width,
+      // A minimum, not a fixed width: a label wider than the pinned width
+      // grows the badge instead of wrapping (HAB-512).
+      constraints: BoxConstraints(minWidth: width ?? 0),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: AppSpacing.s4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
@@ -44,6 +47,7 @@ class StatusBadge extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
+        softWrap: false,
         style: textStyle.copyWith(color: color),
       ),
     );
