@@ -7,7 +7,7 @@ This file is generated from GitHub Issues — do not edit by hand. Source of tru
 
 ## In Progress
 
-(none)
+- **HAB-508**: Accessibility gaps outside HAB-187 scope: unlabeled icon buttons, 36pt tap targets, low-contrast iOS 'no pacts' text (PR #509)
 
 ## In Review
 

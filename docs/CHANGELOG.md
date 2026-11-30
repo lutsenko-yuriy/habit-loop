@@ -8,6 +8,7 @@ A record of all versioned releases. For planned work and known issues, see @docs
 
 Internal-only changes (CI, tooling, tests, workflow/skill docs) that did not change the app — no `pubspec.yaml` version bump, no build, no release. See `docs/VERSIONING.md` for the rule.
 
+- [wip] (PR #509) HAB-508 WU1: Android icon-only buttons get tooltips (pact-detail edit, close on creation/edit/break, legacy schedule remove x3) + new l10n keys closeTooltip, pactDetailEditTooltip, scheduleRemoveEntryTooltip (en/fr/de/ru).
 - [ci] (PR #507) HAB-506: CI pinned to Flutter 3.44.0 — unpinned `stable` picked up a release that flags 375 deprecation infos in `flutter analyze` and failed the `test` job on every PR.
 - [meta] (PR #504) HAB-490: Habit Loop's PM tool moved from Linear to GitHub Issues (`pm = "github"`; HAB-N > 281 = GitHub #N, ≤ 281 = Linear archive; `state:*`/type/`priority:*` labels; open Linear tickets migrated; skills, workflows and the session hook de-Lineared).
 - [test] (PR #485) GH-476 WU9 (final): remaining scenarios migrated to robots, transitional harness delegates removed; integration scenarios now drive the UI through screen robots (WU1–WU8: PRs #477–#484).
