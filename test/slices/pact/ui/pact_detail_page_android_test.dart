@@ -1137,4 +1137,26 @@ void main() {
       expect(find.text('Stopped'), findsNWidgets(2));
     });
   });
+
+  group('PactDetailPageAndroid – edit button accessibility (HAB-508)', () {
+    testWidgets('edit button has a tooltip label and meets labeled tap target guideline', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _testApp(
+          child: PactDetailPageAndroid(
+            state: _loadedState(_activePact),
+            onStopPact: (_) async {},
+            onSaveNote: (_) async {},
+            onArchivePact: (_) async {},
+            onEditPact: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.getSemantics(find.byKey(const Key('pact-detail-edit-button'))).tooltip, 'Edit pact');
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+  });
 }

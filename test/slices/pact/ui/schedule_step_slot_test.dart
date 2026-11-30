@@ -282,4 +282,61 @@ void main() {
       expect(state.builder.isScheduleSet, isTrue);
     });
   });
+
+  group('ScheduleStepAndroid – legacy entry remove buttons accessibility (HAB-508)', () {
+    final today = DateTime(2026, 3, 30);
+
+    PactCreationState legacyState(ScheduleType type, ShowupSchedule schedule) {
+      final base = PactCreationState(today: today);
+      return base.copyWith(builder: base.builder.copyWith(scheduleType: type, schedule: schedule));
+    }
+
+    final cases = <String, PactCreationState>{
+      'weekday': legacyState(
+        ScheduleType.weekday,
+        const WeekdaySchedule(entries: [
+          WeekdayEntry(weekday: 1, timeOfDay: Duration(hours: 8)),
+          WeekdayEntry(weekday: 2, timeOfDay: Duration(hours: 9)),
+        ]),
+      ),
+      'monthly by weekday': legacyState(
+        ScheduleType.monthlyByWeekday,
+        const MonthlyByWeekdaySchedule(entries: [
+          MonthlyWeekdayEntry(occurrence: 1, weekday: 1, timeOfDay: Duration(hours: 8)),
+          MonthlyWeekdayEntry(occurrence: 2, weekday: 2, timeOfDay: Duration(hours: 9)),
+        ]),
+      ),
+      'monthly by date': legacyState(
+        ScheduleType.monthlyByDate,
+        const MonthlyByDateSchedule(entries: [
+          MonthlyDateEntry(dayOfMonth: 1, timeOfDay: Duration(hours: 8)),
+          MonthlyDateEntry(dayOfMonth: 2, timeOfDay: Duration(hours: 9)),
+        ]),
+      ),
+    };
+
+    for (final entry in cases.entries) {
+      testWidgets('${entry.key}: remove buttons have a tooltip label', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.binding.setSurfaceSize(const Size(800, 1600));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(_wrapAndroid(
+          _AndroidStepWrapper(
+            state: entry.value,
+            onScheduleTypeChanged: (_) {},
+            onScheduleChanged: (_) {},
+          ),
+        ));
+        await tester.pump();
+
+        final removeButtons = find.widgetWithIcon(IconButton, Icons.remove_circle_outline);
+        expect(removeButtons, findsNWidgets(2));
+        for (var i = 0; i < 2; i++) {
+          expect(tester.getSemantics(removeButtons.at(i)).tooltip, 'Remove this time');
+        }
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        handle.dispose();
+      });
+    }
+  });
 }

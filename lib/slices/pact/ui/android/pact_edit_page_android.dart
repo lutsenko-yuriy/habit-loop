@@ -55,6 +55,7 @@ class PactEditPageAndroid extends StatelessWidget {
         leading: IconButton(
           key: const Key('pact-edit-close-button'),
           icon: const Icon(Icons.close),
+          tooltip: l10n.closeTooltip,
           onPressed: onClose,
         ),
         automaticallyImplyLeading: false,

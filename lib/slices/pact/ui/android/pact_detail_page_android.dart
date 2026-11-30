@@ -128,6 +128,7 @@ class PactDetailPageAndroid extends StatelessWidget {
             IconButton(
               key: const Key('pact-detail-edit-button'),
               icon: const Icon(Icons.edit_outlined),
+              tooltip: l10n.pactDetailEditTooltip,
               onPressed: onEditPact,
             ),
         ],

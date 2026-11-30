@@ -375,6 +375,9 @@
     "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
   },
   "scheduleRemoveSlotTooltip": "Удалить временной интервал",
+  "closeTooltip": "Закрыть",
+  "pactDetailEditTooltip": "Редактировать пакт",
+  "scheduleRemoveEntryTooltip": "Удалить это время",
 
   "enterNameTitle": "Как к вам обращаться?",
   "enterNameBody": "Ваше имя используется для персонализации онбординга, панели управления и уведомлений. Вы можете изменить его в любой момент.",

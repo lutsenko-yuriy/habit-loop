@@ -60,6 +60,7 @@ class PactCreationPageAndroid extends StatelessWidget {
         leading: IconButton(
           key: const Key('pact-creation-close-button'),
           icon: const Icon(Icons.close),
+          tooltip: l10n.closeTooltip,
           onPressed: onClose,
         ),
         automaticallyImplyLeading: false,

@@ -375,6 +375,9 @@
     "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
   },
   "scheduleRemoveSlotTooltip": "Supprimer le créneau",
+  "closeTooltip": "Fermer",
+  "pactDetailEditTooltip": "Modifier le pacte",
+  "scheduleRemoveEntryTooltip": "Supprimer cet horaire",
 
   "enterNameTitle": "Comment devons-nous vous appeler ?",
   "enterNameBody": "Votre prénom personnalise l'accueil, votre tableau de bord et les notifications. Vous pouvez le modifier à tout moment.",
