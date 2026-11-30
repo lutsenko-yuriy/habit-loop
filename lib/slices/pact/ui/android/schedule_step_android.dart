@@ -185,6 +185,7 @@ class ScheduleDetailsAndroidState extends State<ScheduleDetailsAndroid>
                 if (weekdayEntries.length > 1)
                   IconButton(
                     icon: Icon(Icons.remove_circle_outline, color: Theme.of(context).colorScheme.error),
+                    tooltip: widget.l10n.scheduleRemoveEntryTooltip,
                     onPressed: () {
                       setState(() => weekdayEntries.removeAt(index));
                       widget.onScheduleChanged(WeekdaySchedule(entries: List.of(weekdayEntries)));
@@ -276,6 +277,7 @@ class ScheduleDetailsAndroidState extends State<ScheduleDetailsAndroid>
                 if (monthlyWeekdayEntries.length > 1)
                   IconButton(
                     icon: Icon(Icons.remove_circle_outline, color: Theme.of(context).colorScheme.error),
+                    tooltip: widget.l10n.scheduleRemoveEntryTooltip,
                     onPressed: () {
                       setState(() => monthlyWeekdayEntries.removeAt(index));
                       widget.onScheduleChanged(MonthlyByWeekdaySchedule(entries: List.of(monthlyWeekdayEntries)));
@@ -341,6 +343,7 @@ class ScheduleDetailsAndroidState extends State<ScheduleDetailsAndroid>
                 if (monthlyDateEntries.length > 1)
                   IconButton(
                     icon: Icon(Icons.remove_circle_outline, color: Theme.of(context).colorScheme.error),
+                    tooltip: widget.l10n.scheduleRemoveEntryTooltip,
                     onPressed: () {
                       setState(() => monthlyDateEntries.removeAt(index));
                       widget.onScheduleChanged(MonthlyByDateSchedule(entries: List.of(monthlyDateEntries)));

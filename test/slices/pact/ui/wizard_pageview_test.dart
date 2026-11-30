@@ -452,4 +452,20 @@ void main() {
       expect(jumped, [2]);
     });
   });
+
+  group('Wizard close buttons accessibility (HAB-508)', () {
+    testWidgets('Android creation close button has a tooltip label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_androidPage(_state));
+      expect(tester.getSemantics(find.byKey(const Key('pact-creation-close-button'))).tooltip, 'Close');
+      handle.dispose();
+    });
+
+    testWidgets('Android edit close button has a tooltip label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_androidEditPage(_completeSummaryState()));
+      expect(tester.getSemantics(find.byKey(const Key('pact-edit-close-button'))).tooltip, 'Close');
+      handle.dispose();
+    });
+  });
 }

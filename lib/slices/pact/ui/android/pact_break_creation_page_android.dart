@@ -80,6 +80,7 @@ class _PactBreakCreationPageAndroidState extends State<PactBreakCreationPageAndr
         leading: IconButton(
           key: const Key('break-close-button'),
           icon: const Icon(Icons.close),
+          tooltip: l10n.closeTooltip,
           onPressed: widget.onClose,
         ),
       ),

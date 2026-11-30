@@ -137,4 +137,15 @@ void main() {
       expect(closed, true);
     });
   });
+
+  group('PactBreakCreationPageAndroid – close button accessibility (HAB-508)', () {
+    testWidgets('close button has a tooltip label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_buildApp(_state));
+      await tester.pumpAndSettle();
+
+      expect(tester.getSemantics(find.byKey(const Key('break-close-button'))).tooltip, 'Close');
+      handle.dispose();
+    });
+  });
 }
