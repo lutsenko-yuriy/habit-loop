@@ -4,6 +4,14 @@ A record of all versioned releases. For planned work and known issues, see @docs
 
 ---
 
+## [0.62.1] — 2026-12-01 (PR #511 merged)
+
+### Changed
+
+- [user] Screen readers now announce the edit and close buttons, and the buttons next to checklists are larger and easier to tap.
+- [user] The "no pacts" text on the iPhone home screen is easier to read.
+- [app] (PRs #509, #510, #511) HAB-508: accessibility gaps outside the HAB-187 scope — labelled icon-only controls on Android (tooltips) and iOS (Semantics), 44pt/48dp checklist tap targets, iOS onSurfaceVariant text colours; new l10n keys closeTooltip, pactDetailEditTooltip, scheduleRemoveEntryTooltip.
+
 ## [Unreleased]
 
 Internal-only changes (CI, tooling, tests, workflow/skill docs) that did not change the app — no `pubspec.yaml` version bump, no build, no release. See `docs/VERSIONING.md` for the rule.
