@@ -39,7 +39,7 @@ class PactChecklistSectionIos extends StatelessWidget {
               ? _ChecklistRow(
                   key: const Key('pact-checklist-empty'),
                   label: l10n.pactChecklistEmpty,
-                  labelColor: CupertinoColors.secondaryLabel.resolveFrom(context),
+                  labelColor: Theme.of(context).colorScheme.onSurfaceVariant,
                   trailing: _compactButton(
                     key: const Key('pact-checklist-select-button'),
                     onPressed: onSelect,
@@ -84,7 +84,7 @@ class PactChecklistSectionIos extends StatelessWidget {
     return CupertinoButton(
       key: key,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
-      minimumSize: const Size(0, 36),
+      minimumSize: const Size(kMinInteractiveDimensionCupertino, kMinInteractiveDimensionCupertino),
       onPressed: onPressed,
       child: Text(label, style: color != null ? TextStyle(color: color) : null),
     );

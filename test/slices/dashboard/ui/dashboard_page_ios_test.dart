@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show MaterialApp, Theme;
+import 'package:flutter/material.dart' show MaterialApp, Theme, ThemeData;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +21,7 @@ import 'package:habit_loop/slices/profile/data/in_memory_user_profile_repository
 import 'package:habit_loop/slices/profile/ui/generic/display_name_provider.dart';
 import 'package:habit_loop/slices/showup/data/in_memory_showup_repository.dart';
 import 'package:habit_loop/slices/showup/ui/generic/showup_status_colors.dart';
+import 'package:habit_loop/theme/habit_loop_theme.dart';
 
 import '../../../infrastructure/analytics/fake_analytics_service.dart';
 import '../../../infrastructure/locale/fake_locale_preference_service.dart';
@@ -28,6 +29,7 @@ import '../../../infrastructure/remote_config/fake_remote_config_service.dart';
 
 Widget _buildTestApp({
   bool hasPacts = true,
+  bool? showCarousel,
   FakeAnalyticsService? analyticsService,
   FakeLocalePreferenceService? localeService,
   FakeRemoteConfigService? remoteConfig,
@@ -36,6 +38,7 @@ Widget _buildTestApp({
   DashboardState state = const DashboardState(isLoading: false),
   InMemoryUserProfileRepository? userProfileRepository,
   String? seedDisplayName,
+  ThemeData? theme,
 }) {
   return ProviderScope(
     overrides: [
@@ -55,6 +58,7 @@ Widget _buildTestApp({
         displayNameProvider.overrideWith(() => DisplayNameNotifier(seedDisplayName: seedDisplayName)),
     ],
     child: MaterialApp(
+      theme: theme,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -72,7 +76,7 @@ Widget _buildTestApp({
         child: DashboardPageIos(
           state: state,
           hasPacts: hasPacts,
-          showCarousel: !hasPacts,
+          showCarousel: showCarousel ?? !hasPacts,
           onDaySelected: (_) {},
           onCreatePact: () async {},
           onShowupTapped: (_) async {},
@@ -84,6 +88,19 @@ Widget _buildTestApp({
 }
 
 void main() {
+  for (final dark in [false, true]) {
+    testWidgets('iOS dashboard no-pacts text meets AA contrast (${dark ? 'dark' : 'light'})', (tester) async {
+      final theme = dark ? HabitLoopTheme.darkMaterialTheme : HabitLoopTheme.materialTheme;
+      await tester.pumpWidget(_buildTestApp(hasPacts: false, showCarousel: false, theme: theme));
+      await tester.pump();
+      final l10n = AppLocalizations.of(tester.element(find.byType(DashboardPageIos)))!;
+      final color = tester.widget<Text>(find.text(l10n.noPactsDescription)).style!.color!;
+      final la = color.computeLuminance(), lb = theme.colorScheme.surface.computeLuminance();
+      final ratio = ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+      expect(ratio, greaterThanOrEqualTo(4.5));
+    });
+  }
+
   testWidgets('iOS dashboard nav bar has explicit surface backgroundColor to prevent white-on-drag', (tester) async {
     await tester.pumpWidget(_buildTestApp());
 

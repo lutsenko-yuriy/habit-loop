@@ -125,5 +125,15 @@ void main() {
         handle.dispose();
       });
     }
+
+    for (final linked in [true, false]) {
+      testWidgets('buttons meet the Android tap-target guideline (${linked ? 'linked' : 'empty'})', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(_app(PactChecklistSectionState(isLoaded: true, link: linked ? _link : null), _Taps()));
+        await tester.pumpAndSettle();
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        handle.dispose();
+      });
+    }
   });
 }

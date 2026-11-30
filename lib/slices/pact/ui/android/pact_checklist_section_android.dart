@@ -28,8 +28,7 @@ class PactChecklistSectionAndroid extends StatelessWidget {
     final error = state.error;
     final theme = Theme.of(context);
     final compact = TextButton.styleFrom(
-      visualDensity: VisualDensity.compact,
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      tapTargetSize: MaterialTapTargetSize.padded,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
     );
     return Column(
