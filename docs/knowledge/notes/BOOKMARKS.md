@@ -23,10 +23,10 @@ heavy `/checkup` tier.
 | `widget-test-gotchas` | Flutter test-framework traps — `skipOffstage`, `dragUntilVisible`, `ensureVisible`, `pumpAndSettle` timing. |
 | `l10n-glossary` | Translation/canonical-term drift across locales and the per-language GLOSSARY table. |
 | `code-style` | Nesting, guard clauses, comment brevity/verbosity, and other CODE_STYLE.md-shaped findings. |
-| `linear-efficiency` | Linear MCP token/tool-call usage and cost. |
+| `linear-efficiency` | Linear MCP token/tool-call usage and cost. Historical — Linear stopped being the PM tool in HAB-490; don't apply to new notes. |
 | `research-methodology` | Research-workflow shape — surveying alternatives first, citing sources, scoping constraints/MoSCoW. |
 | `ui-design-iteration` | Live/running-app review triggering visual or layout rework after implementation looked "done". |
-| `verify-from-source` | Verifying a subagent's or skill's self-reported outcome against the actual Linear/git/API state. |
+| `verify-from-source` | Verifying a subagent's or skill's self-reported outcome against the actual PM-tool/git/API state. |
 | `feature-toggle` | Remote Config kill-switch defaults, rollout sequencing, and console/code sync gaps. |
 | `knowledge-base-process` | The `/note`/`/debrief` mechanism itself — notes file conventions, staging, presentation at debrief start. |
 | `dead-code` | Dead code or unused-functionality discovery and removal. |

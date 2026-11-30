@@ -7,10 +7,10 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 ## Top themes
 
 - **review-findings** (24)
-- **debugging-methodology** (15)
+- **debugging-methodology** (16)
+- **research-methodology** (16)
 - **multi-wu-scope** (15)
 - **planning-gaps** (15)
-- **research-methodology** (15)
 - **ci-flakiness** (14)
 - **code-style** (9)
 - **knowledge-base-process** (9)
@@ -99,6 +99,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [HAB-255: Research — add "Brief" and "Debrief" ticket states for async, multi-day work](HAB-255.md)
 
 ### debugging-methodology
+- [HAB-141: Dashboard stale showup status after notification tap](HAB-141.md)
 - [HAB-151: run-scenarios CI job — integration tests on Android emulator](HAB-151.md)
 - [HAB-153: Audit and clean up integration test scenarios](HAB-153.md)
 - [HAB-196: Integration scenarios: 4 reproducible failures after HAB-188](HAB-196.md)
@@ -193,6 +194,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [HAB-209: Postmortem: find when/why stop-pact started deleting ALL showups](HAB-209.md)
 
 ### research-methodology
+- [HAB-109: Apply MIT licence to the repository (WU4)](HAB-109.md)
 - [HAB-123: Research: choose a literature-research methodology for an agent research skill](HAB-123.md)
 - [HAB-140: Research: proof-based redemption for older failed showups](HAB-140.md)
 - [HAB-144: Research: periodic code quality checkup procedure for non-mechanical dimensions](HAB-144.md)
@@ -278,8 +280,6 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 
 ## Reviewed — nothing noteworthy
 
-- [HAB-109: Apply MIT licence to the repository (WU4)](HAB-109.md)
-- [HAB-141: Dashboard stale showup status after notification tap](HAB-141.md)
 - [HAB-150: Collapse dashboard nav bar secondary actions into a kebab menu](HAB-150.md)
 - [HAB-154: Standing docs audit and tidy-up (process retro)](HAB-154-adjust-1.md)
 - [HAB-162: Notify/speak when a Claude Code session needs input or stops](HAB-162.md)
