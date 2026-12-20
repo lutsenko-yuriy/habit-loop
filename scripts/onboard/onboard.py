@@ -188,7 +188,7 @@ def _untracked_problem(root: Path, scan_content: bool = True) -> Optional[str]:
     if scan_content:
         out = _git(root, "-c", "core.quotePath=false", "ls-files", "-z", "--others", "--exclude-standard")
         dirty = []
-        for rel in sorted(f for f in out.split("\0") if f and _scanned(f)):
+        for rel in sorted(f for f in out.split("\0") if f and scanned(f)):
             try:
                 text = _read_regular(root / rel)
             except (UnicodeDecodeError, OSError):
@@ -263,7 +263,7 @@ def _mentions(text: str, word: str) -> bool:
     return re.search(r"(?<![\w+#-])%s(?![A-Za-z_+#-])" % re.escape(word), text) is not None
 
 
-def _scanned(rel: str) -> bool:
+def scanned(rel: str) -> bool:
     if rel in SCAN_SKIP_FILES:
         return False
     return not rel.startswith(SCAN_SKIP_DIRS) or (
@@ -293,7 +293,7 @@ def _yab_sentinel(root: Path) -> bool:
     return fields.get("repo", "").strip().lower() == YAB_REPO
 
 
-def _template_mode(root: Path, errors: List[str]) -> bool:
+def template_mode(root: Path, errors: List[str]) -> bool:
     """The sentinel only counts when origin is YAB; adopters commonly keep YAB as `upstream`, so other remotes don't.
 
     A plain `git clone` of YAB being turned into a new project looks like YAB until its origin changes; in a YAB fork
@@ -363,14 +363,14 @@ def _check_config(root: Path, errors: List[str]) -> str:
 def check(root: Path) -> Dict[str, Any]:
     """In template mode (YAB itself) unfilled placeholders, template artifacts and empty config are expected."""
     errors: List[str] = []
-    template_mode = _template_mode(root, errors)
-    untracked = _untracked_problem(root, scan_content=not template_mode)
+    in_template = template_mode(root, errors)
+    untracked = _untracked_problem(root, scan_content=not in_template)
     if untracked:
         errors.append(untracked)
     warnings: List[str] = []
     placeholders: Dict[str, List[str]] = {}
     for rel in _tracked_files(root):
-        if not _scanned(rel):
+        if not scanned(rel):
             continue
         try:
             text = _read_regular(root / rel)
@@ -379,7 +379,7 @@ def check(root: Path) -> Dict[str, Any]:
         found = sorted(set(PLACEHOLDER_RE.findall(text or "")))
         if found:
             placeholders[rel] = found
-    if placeholders and not template_mode:
+    if placeholders and not in_template:
         errors.append("%d file(s) still contain {{...}} placeholders" % len(placeholders))
     texts = {}
     for rel in ARTIFACTS:
@@ -397,13 +397,13 @@ def check(root: Path) -> Dict[str, Any]:
             tokens = _template_tokens(text)
             if tokens:
                 errors.append("%s still contains <...> template tokens (e.g. %s)" % (rel, tokens[0]))
-        elif not template_mode:
+        elif not in_template:
             errors.append("%s is still a template" % rel)
-    if not template_mode and _template_readme(root):
+    if not in_template and _template_readme(root):
         errors.append('README.md is still the YAB template README ("%s"): write the project\'s own' % TEMPLATE_README_TITLE)
     config_errors: List[str] = []
     prefix = _check_config(root, config_errors)
-    if not template_mode:
+    if not in_template:
         errors.extend(config_errors)
     if "docs/TECH_STACK.md" in texts:
         langs = _languages(texts["docs/TECH_STACK.md"])
@@ -421,7 +421,7 @@ def check(root: Path) -> Dict[str, Any]:
                 warnings.append("note %s does not match prefix %s-N" % (n.name, prefix))
     return {
         "ok": not errors,
-        "template_mode": template_mode,
+        "template_mode": in_template,
         "errors": errors,
         "warnings": warnings,
         "placeholders": placeholders,
@@ -495,12 +495,26 @@ def _write_atomic(path: Path, text: str) -> None:
         raise
 
 
+def render(text: str, values: Dict[str, str]) -> str:
+    """The substitution `apply` performs: known placeholders with a non-empty value are filled, the rest stay."""
+    return PLACEHOLDER_RE.sub(lambda m: values.get(m.group(0)[2:-2], m.group(0)), text)
+
+
+def values_for(root: Path) -> Dict[str, str]:
+    """The placeholder values `apply` would use for this project (read from skill_router.toml)."""
+    project, providers = _read_config(root)
+    pm, pm_error = _pm(providers)
+    if pm_error:
+        raise OnboardError("skill_router.toml: %s" % pm_error)
+    return _values(project, pm)
+
+
 def apply(root: Path) -> Dict[str, Any]:
     """Plan everything (reads, validation) before the first write; each file is then replaced atomically.
 
     Sentinel last: if a write fails midway, the files already written are whole and a re-run finishes the job.
     """
-    if _template_mode(root, []):
+    if template_mode(root, []):
         raise Refused("this is the YAB template itself (.yab-template, origin is YAB): apply would fill it in; refusing")
     untracked = _untracked_problem(root)
     if untracked:
@@ -521,7 +535,7 @@ def apply(root: Path) -> Dict[str, Any]:
     unresolved: Dict[str, List[str]] = {}
     tracked = _tracked_files(root)
     for rel in tracked:
-        if not _scanned(rel):
+        if not scanned(rel):
             continue
         try:
             text = _read_regular(root / rel)
@@ -529,7 +543,7 @@ def apply(root: Path) -> Dict[str, Any]:
             continue
         if text is None:
             continue
-        new = PLACEHOLDER_RE.sub(lambda m: values.get(m.group(0)[2:-2], m.group(0)), text)
+        new = render(text, values)
         if new != text:
             edits[rel] = new
         left = sorted(set(PLACEHOLDER_RE.findall(new)))
@@ -656,7 +670,7 @@ def _set_origin(root: Path, current: str, url: str) -> None:
     _git(root, "config", "--unset-all", "remote.origin.pushurl", allow_fail=True)
 
 
-def _resolve_root(arg: Optional[str]) -> Path:
+def resolve_root(arg: Optional[str]) -> Path:
     start = Path(arg).resolve() if arg else Path(os.getcwd())
     top = repo_root(start)
     # git walks up to an enclosing repo; an explicit --root must be the toplevel itself.
@@ -694,7 +708,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(json.dumps(probe(), indent=2))
         return 0
     try:
-        root = _resolve_root(args.root)
+        root = resolve_root(args.root)
         if args.cmd == "check":
             result = check(root)
             print(json.dumps(result, indent=2))

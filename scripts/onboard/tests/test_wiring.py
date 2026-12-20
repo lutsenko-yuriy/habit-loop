@@ -1,6 +1,6 @@
 """Cutover wiring (HAB-278 WU7): the committed hook settings and the .yab-template sentinel.
 
-Readers of .claude/settings.json: Claude Code (hooks), this file. Readers of .yab-template: onboard._template_mode
+Readers of .claude/settings.json: Claude Code (hooks), this file. Readers of .yab-template: onboard.template_mode
 (check, apply, mark), test_skill.make_clone (writes its own), this file.
 
 State table (what must hold for the committed files):
@@ -86,7 +86,7 @@ class SentinelTests(unittest.TestCase):
             subprocess.run(["git", "-C", tmp, "init", "-q"], check=True)
             subprocess.run(["git", "-C", tmp, "remote", "add", "origin", origin], check=True)
             (Path(tmp) / ".yab-template").write_text(YAB_SENTINEL, encoding="utf-8")
-            return onboard._template_mode(Path(tmp), [])
+            return onboard.template_mode(Path(tmp), [])
 
     def test_template_mode_only_with_yab_origin(self):
         self.assertTrue(self._mode("https://github.com/%s.git" % onboard.YAB_REPO))
