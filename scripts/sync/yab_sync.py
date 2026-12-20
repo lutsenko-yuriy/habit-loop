@@ -470,9 +470,11 @@ def cmd_merge(root: Path, base_name: str, target_name: Optional[str]) -> Tuple[D
                               "conflicts": [], "warnings": warnings}
     try:
         _apply_paths(root, cfg, target, base, paths, result)
-    except OSError as e:
+    except (OSError, SyncError, subprocess.SubprocessError) as e:
         done = result["updated"] + result["added"] + result["deleted"]
-        raise SyncError("merge stopped midway (%s); already written: %s" % (e, ", ".join(done) or "nothing")) from e
+        marked = [c["path"] for c in result["conflicts"]]
+        raise SyncError("merge stopped midway (%s); already written: %s; with conflict markers: %s"
+                        % (e, ", ".join(done) or "nothing", ", ".join(marked) or "none")) from e
     result["config_drift"] = _config_drift(base, target, read_ours(root, "skill_router.toml"))
     return result, (1 if result["conflicts"] else 0)
 
@@ -480,7 +482,7 @@ def cmd_merge(root: Path, base_name: str, target_name: Optional[str]) -> Tuple[D
 def _check_rel(rel: str) -> None:
     """Upstream paths come from a configurable remote: refuse anything that could land outside the tracked tree."""
     parts = rel.split("/")
-    if rel.startswith("/") or "\\" in rel or any(p in ("", ".", "..", ".git") for p in parts):
+    if rel.startswith("/") or "\\" in rel or any(p in ("", ".", "..") or p.lower() == ".git" for p in parts):
         raise SyncError("upstream tree has an unsafe path: %r" % rel)
 
 

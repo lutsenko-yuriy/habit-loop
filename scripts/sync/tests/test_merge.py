@@ -294,13 +294,9 @@ class FetchTests(MergeCase):
         self.assertTrue(any("moved" in w for w in out["warnings"]))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class UnsafePathTests(unittest.TestCase):
     def test_paths_that_could_leave_the_tracked_tree_are_refused(self):
-        for rel in ("/etc/passwd", "../x", "a/../b", ".git/hooks/pre-commit", "a/.git/config", "a//b", "./a", "a\\b"):
+        for rel in ("/etc/passwd", "../x", "a/../b", ".git/hooks/pre-commit", "a/.git/config", "a//b", "./a", "a\\b", ".GIT/hooks/x", "a/.Git/config"):
             with self.subTest(rel=rel), self.assertRaises(yab_sync.SyncError):
                 yab_sync._check_rel(rel)
 
@@ -308,3 +304,8 @@ class UnsafePathTests(unittest.TestCase):
         for rel in ("README.md", "skills/a.md", ".claude/commands/x.md", ".github/workflows/test.yml"):
             with self.subTest(rel=rel):
                 yab_sync._check_rel(rel)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
