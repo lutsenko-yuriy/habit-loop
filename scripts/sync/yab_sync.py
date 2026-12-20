@@ -209,7 +209,7 @@ def _flatten(table: Dict[str, Any], prefix: str = "") -> List[str]:
 
 def render_blob(rel: str, data: Blob, values: Dict[str, str]) -> Blob:
     """What `apply` would leave in this file: rendered when apply scans it and it is UTF-8 text, else as is."""
-    if data is None or not onboard._scanned(rel) or len(data) > onboard.MAX_SCAN_BYTES:
+    if data is None or not onboard.scanned(rel) or len(data) > onboard.MAX_SCAN_BYTES:
         return data
     try:
         return onboard.render(data.decode("utf-8"), values).encode("utf-8")
@@ -392,7 +392,7 @@ def cmd_tags(root: Path, upstream: Optional[str]) -> Dict[str, Any]:
 
 
 def cmd_status(root: Path) -> str:
-    if onboard._template_mode(root, []):
+    if onboard.template_mode(root, []):
         return ""
     marker = read_marker(root)
     if marker is None:
@@ -464,8 +464,28 @@ def cmd_merge(root: Path, base_name: str, target_name: Optional[str]) -> Tuple[D
     base = None if base_name == "none" else Tag(root, base_name, values)
     never = cfg["never_sync"] + defaults_from_source(target.raw("scripts/sync/yab_sync.py") or b"")
     paths = _owned_paths(never, target.tree, base.tree if base else {})
+    for rel in paths:
+        _check_rel(rel)
     result: Dict[str, Any] = {"base": base_name, "target": target_name, "updated": [], "added": [], "deleted": [],
                               "conflicts": [], "warnings": warnings}
+    try:
+        _apply_paths(root, cfg, target, base, paths, result)
+    except OSError as e:
+        done = result["updated"] + result["added"] + result["deleted"]
+        raise SyncError("merge stopped midway (%s); already written: %s" % (e, ", ".join(done) or "nothing")) from e
+    result["config_drift"] = _config_drift(base, target, read_ours(root, "skill_router.toml"))
+    return result, (1 if result["conflicts"] else 0)
+
+
+def _check_rel(rel: str) -> None:
+    """Upstream paths come from a configurable remote: refuse anything that could land outside the tracked tree."""
+    parts = rel.split("/")
+    if rel.startswith("/") or "\\" in rel or any(p in ("", ".", "..", ".git") for p in parts):
+        raise SyncError("upstream tree has an unsafe path: %r" % rel)
+
+
+def _apply_paths(root: Path, cfg: Dict[str, Any], target: "Tag", base: Optional["Tag"], paths: List[str],
+                 result: Dict[str, Any]) -> None:
     for rel in paths:
         theirs, b, ours = target.rendered(rel), (base.rendered(rel) if base else None), read_ours(root, rel)
         action = decide(b, ours, theirs)
@@ -487,8 +507,6 @@ def cmd_merge(root: Path, base_name: str, target_name: Optional[str]) -> Tuple[D
                 result["conflicts"].append(_conflict(rel, kind, cfg))
             else:
                 result["updated"].append(rel)
-    result["config_drift"] = _config_drift(base, target, read_ours(root, "skill_router.toml"))
-    return result, (1 if result["conflicts"] else 0)
 
 
 def _conflict(rel: str, kind: str, cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -563,12 +581,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 3
     try:
-        root = onboard._resolve_root(args.root)
+        root = onboard.resolve_root(args.root)
         if args.cmd == "status":
             try:
                 line = cmd_status(root)
             except (SyncError, onboard.OnboardError, OSError, subprocess.SubprocessError) as e:
                 line = "YAB status unavailable: %s" % e
+            except SystemExit:  # load_config exits 2 below Python 3.11 (no tomllib); status must still exit 0
+                line = "YAB status unavailable: needs Python 3.11+"
             if line:
                 print(line)
             return 0

@@ -56,6 +56,8 @@ Every skill is registered as a Claude Code slash command via a thin stub in `.cl
 | `/debrief` | manage/debrief | Post-ticket retrospective: structured dialog → workflow improvements + knowledge base entry | `/debrief HAB-XX` |
 | `/note` | manage/note | Capture a quick observation mid-session into a ticket's knowledge-base note | `/note [HAB-XX:] <free-form text>` |
 | `/cleanup-firebase` | manage/cleanup-firebase | Delete old Firebase App Distribution builds locally, keeping the N most recent per platform | `/cleanup-firebase [N] [--dry-run]` |
+| `/sync-yab` | manage/sync-yab | Pull a newer YAB template tag into this project: three-way merge of template-owned files, conflict resolution dialog, then records the tag in `.yab-synced` | `/sync-yab [tag]` |
+| `/propose-yab` | manage/propose-yab | Turn a generalised local improvement to a template-owned file into a proposal for the YAB repo | `/propose-yab [what to propose]` |
 | `/dead-code-check` | manage/dead-code-check | Advisory dead-code detector — surfaces orphaned l10n keys, analytics events, test files, and handler files | `/dead-code-check` |
 | `/checkup` | manage/checkup | Two-tier periodic code-quality checkup (light monthly / heavy quarterly) — walks the 8 non-mechanical dimensions, fixes inline or writes findings to docs/knowledge/checkups/ with deadlines | `/checkup [light|heavy|status]` |
 | `/analyze` | design/analyze | Analytics planning: identify events and screen views for a feature | `/analyze HAB-XX: <title>` |

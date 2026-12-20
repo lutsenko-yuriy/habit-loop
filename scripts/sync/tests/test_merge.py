@@ -2,6 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.sync import yab_sync
+
 from scripts.onboard.tests.test_onboard import needs_toml
 from scripts.sync.tests.fixtures import PH, Upstream, git, make_adopter, run_cli, write
 
@@ -294,3 +296,15 @@ class FetchTests(MergeCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnsafePathTests(unittest.TestCase):
+    def test_paths_that_could_leave_the_tracked_tree_are_refused(self):
+        for rel in ("/etc/passwd", "../x", "a/../b", ".git/hooks/pre-commit", "a/.git/config", "a//b", "./a", "a\\b"):
+            with self.subTest(rel=rel), self.assertRaises(yab_sync.SyncError):
+                yab_sync._check_rel(rel)
+
+    def test_ordinary_paths_pass(self):
+        for rel in ("README.md", "skills/a.md", ".claude/commands/x.md", ".github/workflows/test.yml"):
+            with self.subTest(rel=rel):
+                yab_sync._check_rel(rel)

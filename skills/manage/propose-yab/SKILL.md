@@ -11,11 +11,11 @@ description: Offer this project's improvements to the YAB workflow back to YAB. 
 
 @skills/shared/git-cli-safety.md
 
-The Git host is **{{GIT_HOST}}**. Run this skill **inline in the main session**: it is a dialog and waits for the user's answers.
+The Git host is **GitHub**. Run this skill **inline in the main session**: it is a dialog and waits for the user's answers.
 
-Input: optional free text naming the change or files to propose; without it, every template-owned file that differs from the base is considered. Config: `skill_router.toml` `[sync]` (`skills/shared/project-config.md`, Sync).
+Input: optional free text naming the change or files to propose; without it, every template-owned file that differs from the base is considered. Config: the optional `[sync]` table in `skill_router.toml` (keys and defaults: the docstring of `scripts/sync/yab_sync.py`); without it the built-in defaults apply.
 
-`<py>` below is the Python 3.11+ interpreter named in `CLAUDE.local.md` (`## Python`), else `python3` if it is 3.11+; if neither, stop and say so. The helper prints JSON; any non-zero exit is an error: show its message and stop.
+`<py>` below is the Python 3.11+ interpreter named in `CLAUDE.local.md` (`## Python`), else the first of `python3`, `python3.12`, `python3.11` that is 3.11+; if none, stop and say so. The helper prints JSON; any non-zero exit is an error: show its message and stop.
 
 This skill only reads the project and files issues. It never edits project files and never opens a pull request: outside contributions to YAB arrive as issues, and the maintainers decide what lands.
 

@@ -3,6 +3,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from scripts.onboard.tests.test_onboard import YAB_ORIGIN, YAB_SENTINEL, needs_toml
@@ -123,6 +124,17 @@ class StatusTests(Case):
         write(root, ".yab-synced", "tag=dev-sync-1\ncommit=x\n")
         code, out, _ = self.status(root)
         self.assertEqual((code, out.strip()), (0, "YAB is 2 tags ahead (dev-sync-1 -> dev-sync-3)"))
+
+    def test_status_exits_zero_when_tomllib_is_missing(self):
+        root = self.adopter()
+        write(root, ".yab-synced", "tag=dev-sync-1\ncommit=x\n")
+
+        def no_tomllib(_root):
+            raise SystemExit(2)
+
+        with mock.patch.object(yab_sync, "load_config", no_tomllib):
+            code, out, _ = self.status(root)
+        self.assertEqual((code, out.strip()), (0, "YAB status unavailable: needs Python 3.11+"))
 
     def test_status_says_one_tag_in_the_singular(self):
         for n in (1, 2):

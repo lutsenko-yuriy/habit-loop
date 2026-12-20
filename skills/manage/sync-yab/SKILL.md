@@ -11,11 +11,11 @@ description: Bring this project's copy of the YAB workflow (skills, docs, script
 
 @skills/shared/git-cli-safety.md
 
-The Git host is **{{GIT_HOST}}**. Run this skill **inline in the main session**: it is a dialog and waits for the user's answers.
+The Git host is **GitHub**. Run this skill **inline in the main session**: it is a dialog and waits for the user's answers.
 
-Input: an optional tag (`dev-sync-N` or `vX.Y.Z`). Without one, the latest tag. Config: `skill_router.toml` `[sync]` (`skills/shared/project-config.md`, Sync). This skill never overwrites `skill_router.toml`; new keys the template gained there are reported in step 6, not applied.
+Input: an optional tag (`dev-sync-N` or `vX.Y.Z`). Without one, the latest tag. Config: the optional `[sync]` table in `skill_router.toml` (keys and defaults: the docstring of `scripts/sync/yab_sync.py`); without it the built-in defaults apply. This skill never overwrites `skill_router.toml`; new keys the template gained there are reported in step 6, not applied.
 
-`<py>` below is the Python 3.11+ interpreter named in `CLAUDE.local.md` (`## Python`), else `python3` if it is 3.11+; if neither, stop and say so. The helper prints JSON and exits 1 only when a merge leaves conflicts; any other non-zero exit is an error: show its message and stop.
+`<py>` below is the Python 3.11+ interpreter named in `CLAUDE.local.md` (`## Python`), else the first of `python3`, `python3.12`, `python3.11` that is 3.11+; if none, stop and say so. The helper prints JSON and exits 1 only when a merge leaves conflicts; any other non-zero exit is an error: show its message and stop.
 
 This is a ticketless chore: no ticket, no CHANGELOG line.
 
