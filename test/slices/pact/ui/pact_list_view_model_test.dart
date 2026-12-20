@@ -95,7 +95,7 @@ void main() {
     test('load: past pending showups are ignored for nextShowupAt', () async {
       final pact = _pact('p1', PactStatus.active);
       final past = DateTime(2026, 1, 5, 9); // in the past relative to test
-      final future = DateTime(2026, 12, 5, 9);
+      final future = DateTime(2099, 12, 5, 9);
       final c = _makeContainer(
         pacts: [pact],
         showups: [
@@ -113,7 +113,7 @@ void main() {
       final pact = _pact('p1', PactStatus.stopped);
       final c = _makeContainer(
         pacts: [pact],
-        showups: [_showup('s1', 'p1', DateTime(2026, 12, 5, 9))],
+        showups: [_showup('s1', 'p1', DateTime(2099, 12, 5, 9))],
       );
       addTearDown(c.dispose);
       await c.read(pactListViewModelProvider.notifier).load();
@@ -148,8 +148,8 @@ void main() {
       final c = _makeContainer(
         pacts: [p1, p2],
         showups: [
-          _showup('s1', 'p1', DateTime(2026, 12, 10)),
-          _showup('s2', 'p2', DateTime(2026, 12, 5)),
+          _showup('s1', 'p1', DateTime(2099, 12, 10)),
+          _showup('s2', 'p2', DateTime(2099, 12, 5)),
         ],
       );
       addTearDown(c.dispose);
