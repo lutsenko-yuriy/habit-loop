@@ -108,6 +108,28 @@ The runtime (Claude Code, your agent harness) consults the **Active mapping** ta
 
 ---
 
+## Codex mapping (OpenAI)
+
+_Proposed 2026-12-21 from the [Codex models page](https://learn.chatgpt.com/docs/models); not yet applied to any stub — no skill routes to Codex today._
+
+| Effort | Reasoning | Model | Effort setting |
+|---|---|---|---|
+| THOROUGH | ARCHITECTURAL | GPT-6.3 Astra | High; Max if the plan offers it |
+| THOROUGH | TACTICAL | GPT-6.2 Sol | High; Extra High if offered |
+| FOCUSED | ARCHITECTURAL | GPT-6.2 Sol | Medium |
+| FOCUSED | TACTICAL | GPT-6.2 Sol | Medium |
+| RAPID | TACTICAL | 6 Luna | High |
+| RAPID | MECHANICAL | 6 Luna | Medium |
+
+Notes:
+- Ultra (parallel subagents) is deliberately unused: extra cost and unpredictability, and the page says most tasks do not need Max or Ultra.
+- GPT-6.1 Terra has no row: its strengths (writing, visual understanding, computer use) are not what these skills need.
+- Per-model effort support is not fully listed on the page (only "Luna supports up to Max, not Ultra"); availability also depends on the plan. Use the highest level the picker offers, up to the target.
+- The page does not name a config key for effort; set it with `/model` in the CLI. `model = "gpt-6.2-sol"` in `config.toml` or `-m` selects the model.
+- Model names churn (GPT-5.6 Sol/Terra were retired in the picker on 2026-12-02 and switch to GPT-6.2 Sol / GPT-6.1 Terra from 2026-12-23). Re-run `/calibrate` when they move.
+
+---
+
 ## Reference: tier-to-model examples
 
 For teams that haven't run `calibrate` yet, or want to cross-check proposals:
