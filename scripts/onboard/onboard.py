@@ -495,6 +495,20 @@ def _write_atomic(path: Path, text: str) -> None:
         raise
 
 
+def render(text: str, values: Dict[str, str]) -> str:
+    """The substitution `apply` performs: known placeholders with a non-empty value are filled, the rest stay."""
+    return PLACEHOLDER_RE.sub(lambda m: values.get(m.group(0)[2:-2], m.group(0)), text)
+
+
+def values_for(root: Path) -> Dict[str, str]:
+    """The placeholder values `apply` would use for this project (read from skill_router.toml)."""
+    project, providers = _read_config(root)
+    pm, pm_error = _pm(providers)
+    if pm_error:
+        raise OnboardError("skill_router.toml: %s" % pm_error)
+    return _values(project, pm)
+
+
 def apply(root: Path) -> Dict[str, Any]:
     """Plan everything (reads, validation) before the first write; each file is then replaced atomically.
 
@@ -529,7 +543,7 @@ def apply(root: Path) -> Dict[str, Any]:
             continue
         if text is None:
             continue
-        new = PLACEHOLDER_RE.sub(lambda m: values.get(m.group(0)[2:-2], m.group(0)), text)
+        new = render(text, values)
         if new != text:
             edits[rel] = new
         left = sorted(set(PLACEHOLDER_RE.findall(new)))
