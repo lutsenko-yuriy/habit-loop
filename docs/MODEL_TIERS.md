@@ -34,6 +34,8 @@ This project describes what each skill needs from a model using two axes: **Effo
 | `onboard` | FOCUSED | ARCHITECTURAL | Infers the stack across the repo and fixes project conventions; runs inline in the session |
 | `checkup` | THOROUGH | ARCHITECTURAL | Non-mechanical quality heuristics span the whole codebase and require cross-cutting judgement |
 | `skill-creator` | FOCUSED | ARCHITECTURAL | Designing skill structure requires understanding the whole skill system and tier routing |
+| `sync-yab` | FOCUSED | ARCHITECTURAL | Three-way merge of template-owned files plus a conflict-resolution dialog; runs inline in the session (`needs_session_tools: true`) |
+| `propose-yab` | FOCUSED | ARCHITECTURAL | Generalises a local improvement into a proposal for the YAB repo; runs inline in the session (`needs_session_tools: true`) |
 | `style` | RAPID | MECHANICAL | Load and apply a communication style definition |
 | `note` | RAPID | MECHANICAL | Append an observation to a ticket's knowledge-base note |
 
@@ -70,7 +72,7 @@ Models available to this project:
 |---|---|
 | claude-opus-5-5 | Anthropic API |
 | claude-sonnet-5-5 | Anthropic API |
-| claude-haiku-4-5 | Anthropic API |
+| claude-haiku-5-5 | Anthropic API |
 
 The `calibrate` skill reads this list and proposes the mapping below. Re-run `calibrate` whenever the available models change.
 
@@ -78,7 +80,7 @@ The `calibrate` skill reads this list and proposes the mapping below. Re-run `ca
 
 ## Active mapping
 
-_Last updated: 2026-10-10._
+_Last updated: 2026-12-21._
 
 | Effort | Reasoning | Model | Claude Code alias |
 |---|---|---|---|
@@ -86,8 +88,8 @@ _Last updated: 2026-10-10._
 | THOROUGH | TACTICAL | claude-opus-5-5 | `opus` |
 | FOCUSED | ARCHITECTURAL | claude-sonnet-5-5 | `sonnet` |
 | FOCUSED | TACTICAL | claude-sonnet-5-5 | `sonnet` |
-| RAPID | TACTICAL | claude-haiku-4-5 | `haiku` |
-| RAPID | MECHANICAL | claude-haiku-4-5 | `haiku` |
+| RAPID | TACTICAL | claude-haiku-5-5 | `haiku` |
+| RAPID | MECHANICAL | claude-haiku-5-5 | `haiku` |
 
 ---
 
