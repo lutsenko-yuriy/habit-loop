@@ -23,6 +23,7 @@ A record of all versioned releases. For planned work and known issues, see @docs
 
 Internal-only changes (CI, tooling, tests, workflow/skill docs) that did not change the app — no `pubspec.yaml` version bump, no build, no release. See `docs/VERSIONING.md` for the rule.
 
+- [test] HAB-517: `pact_list_view_model_test.dart` used hardcoded December 2026 "future" showup dates that went stale on 2026-12-05 and turned CI red; switched to year-2099 dates like the neighbouring tests.
 - [wip] (PR #510) HAB-508 WU2: iOS icon-only buttons get screen-reader labels via Semantics (pact-detail edit, close on creation/edit, legacy schedule remove x3), reusing WU1's l10n keys.
 - [wip] (PR #509) HAB-508 WU1: Android icon-only buttons get tooltips (pact-detail edit, close on creation/edit/break, legacy schedule remove x3) + new l10n keys closeTooltip, pactDetailEditTooltip, scheduleRemoveEntryTooltip (en/fr/de/ru).
 - [ci] (PR #507) HAB-506: CI pinned to Flutter 3.44.0 — unpinned `stable` picked up a release that flags 375 deprecation infos in `flutter analyze` and failed the `test` job on every PR.
